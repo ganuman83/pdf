@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Utilities</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%230F5257%22/><text x=%2250%22 y=%2266%22 font-size=%2244%22 text-anchor=%22middle%22 fill=%22%23F2C265%22 font-family=%22Georgia%22>PU</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">PU</span>
+      <div class="brand-text">
+        <h1>PDF Utilities</h1>
+        <p class="brand-sub">A desk of twelve document tools &mdash; opened, stamped, and processed right in your browser.</p>
+      </div>
+    </div>
+    <div class="brand-note">
+      <span class="dot"></span> No uploads. Files never leave this device.
+    </div>
+  </div>
+</header>
+
+<main id="home" class="desk">
+  <div class="desk-inner">
+    <div class="ledger-heading">
+      <span class="ledger-index">INDEX&nbsp;OF&nbsp;TOOLS</span>
+    </div>
+    <div class="tool-grid" id="tool-grid">
+      <!-- cards injected by main.js -->
+    </div>
+  </div>
+</main>
+
+<div id="panels">
+
+<!-- ============ MERGE ============ -->
+<section class="tool-panel" id="panel-merge" data-title="Merge PDF" data-stamp="ORGANIZE">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Merge PDF</h2>
+    <p class="panel-desc">Combine several PDFs into one file, in whatever order you like.</p>
+    <div class="dropzone" id="dz-merge">
+      <p><strong>Drop PDF files here</strong> or click to browse</p>
+      <input type="file" id="input-merge" accept="application/pdf" multiple hidden>
+    </div>
+    <ul class="file-list" id="list-merge"></ul>
+    <button class="btn-primary" id="run-merge" disabled>Merge PDFs</button>
+    <div class="status" id="status-merge"></div>
+  </div>
+</section>
+
+<!-- ============ SPLIT ============ -->
+<section class="tool-panel" id="panel-split" data-title="Split PDF" data-stamp="ORGANIZE">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Split PDF</h2>
+    <p class="panel-desc">Pull pages apart, extract a range, or lift out a single page.</p>
+    <div class="dropzone" id="dz-split">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-split" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-split" hidden></div>
+    <div class="option-tabs" id="split-mode">
+      <button class="opt active" data-mode="all">Split every page</button>
+      <button class="opt" data-mode="range">Extract a range</button>
+      <button class="opt" data-mode="single">Extract one page</button>
+    </div>
+    <div class="fields" id="split-range-fields" hidden>
+      <label>From page <input type="number" id="split-from" min="1" value="1"></label>
+      <label>To page <input type="number" id="split-to" min="1" value="1"></label>
+    </div>
+    <div class="fields" id="split-single-fields" hidden>
+      <label>Page number <input type="number" id="split-page" min="1" value="1"></label>
+    </div>
+    <button class="btn-primary" id="run-split" disabled>Split PDF</button>
+    <div class="status" id="status-split"></div>
+  </div>
+</section>
+
+<!-- ============ JPG TO PDF ============ -->
+<section class="tool-panel" id="panel-jpg2pdf" data-title="JPG to PDF" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>JPG to PDF</h2>
+    <p class="panel-desc">Fit images onto A4 pages, either as separate PDFs or merged into one.</p>
+    <div class="dropzone" id="dz-jpg2pdf">
+      <p><strong>Drop JPG/PNG images here</strong> or click to browse</p>
+      <input type="file" id="input-jpg2pdf" accept="image/jpeg,image/png" multiple hidden>
+    </div>
+    <ul class="file-list" id="list-jpg2pdf"></ul>
+    <div class="option-tabs" id="jpg2pdf-mode">
+      <button class="opt active" data-mode="single">Individual PDFs (zipped)</button>
+      <button class="opt" data-mode="merged">One merged PDF</button>
+    </div>
+    <button class="btn-primary" id="run-jpg2pdf" disabled>Convert to PDF</button>
+    <div class="status" id="status-jpg2pdf"></div>
+  </div>
+</section>
+
+<!-- ============ PDF TO JPG ============ -->
+<section class="tool-panel" id="panel-pdf2jpg" data-title="PDF to JPG" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>PDF to JPG</h2>
+    <p class="panel-desc">Render every page as a high-resolution JPG image.</p>
+    <div class="dropzone" id="dz-pdf2jpg">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-pdf2jpg" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-pdf2jpg" hidden></div>
+    <button class="btn-primary" id="run-pdf2jpg" disabled>Convert to JPG</button>
+    <div class="status" id="status-pdf2jpg"></div>
+  </div>
+</section>
+
+<!-- ============ WORD TO PDF ============ -->
+<section class="tool-panel" id="panel-word2pdf" data-title="Word to PDF" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Word to PDF</h2>
+    <p class="panel-desc">Convert a .docx file into a PDF, preserving headings, text and basic formatting.</p>
+    <div class="dropzone" id="dz-word2pdf">
+      <p><strong>Drop a .docx file here</strong> or click to browse</p>
+      <input type="file" id="input-word2pdf" accept=".docx" hidden>
+    </div>
+    <div class="file-chip" id="chip-word2pdf" hidden></div>
+    <button class="btn-primary" id="run-word2pdf" disabled>Convert to PDF</button>
+    <div class="status" id="status-word2pdf"></div>
+    <div class="note">Complex layouts (multi-column text, text boxes, embedded objects) are simplified &mdash; this suits letters, notes and reports well.</div>
+    <div id="word2pdf-render" class="render-sandbox" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ PDF TO WORD ============ -->
+<section class="tool-panel" id="panel-pdf2word" data-title="PDF to Word" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>PDF to Word</h2>
+    <p class="panel-desc">Pull the text out of a PDF into an editable .docx file.</p>
+    <div class="dropzone" id="dz-pdf2word">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-pdf2word" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-pdf2word" hidden></div>
+    <button class="btn-primary" id="run-pdf2word" disabled>Convert to Word</button>
+    <div class="status" id="status-pdf2word"></div>
+    <div class="note">This extracts text only &mdash; scanned/image-only PDFs and complex tables won't carry over.</div>
+  </div>
+</section>
+
+<!-- ============ POWERPOINT TO PDF ============ -->
+<section class="tool-panel" id="panel-ppt2pdf" data-title="PowerPoint to PDF" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>PowerPoint to PDF</h2>
+    <p class="panel-desc">Turn each slide's title and text into a page of a PDF.</p>
+    <div class="dropzone" id="dz-ppt2pdf">
+      <p><strong>Drop a .pptx file here</strong> or click to browse</p>
+      <input type="file" id="input-ppt2pdf" accept=".pptx" hidden>
+    </div>
+    <div class="file-chip" id="chip-ppt2pdf" hidden></div>
+    <button class="btn-primary" id="run-ppt2pdf" disabled>Convert to PDF</button>
+    <div class="status" id="status-ppt2pdf"></div>
+    <div class="note">Text and slide order carry over; images, animations and custom slide design don't.</div>
+  </div>
+</section>
+
+<!-- ============ PDF TO POWERPOINT ============ -->
+<section class="tool-panel" id="panel-pdf2ppt" data-title="PDF to PowerPoint" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>PDF to PowerPoint</h2>
+    <p class="panel-desc">Each PDF page becomes a full-slide image &mdash; layout and visuals stay exactly as they were.</p>
+    <div class="dropzone" id="dz-pdf2ppt">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-pdf2ppt" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-pdf2ppt" hidden></div>
+    <button class="btn-primary" id="run-pdf2ppt" disabled>Convert to PowerPoint</button>
+    <div class="status" id="status-pdf2ppt"></div>
+  </div>
+</section>
+
+<!-- ============ EXCEL TO PDF ============ -->
+<section class="tool-panel" id="panel-excel2pdf" data-title="Excel to PDF" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Excel to PDF</h2>
+    <p class="panel-desc">Render each sheet of a workbook as a table in a PDF.</p>
+    <div class="dropzone" id="dz-excel2pdf">
+      <p><strong>Drop a .xlsx / .xls file here</strong> or click to browse</p>
+      <input type="file" id="input-excel2pdf" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <div class="file-chip" id="chip-excel2pdf" hidden></div>
+    <button class="btn-primary" id="run-excel2pdf" disabled>Convert to PDF</button>
+    <div class="status" id="status-excel2pdf"></div>
+  </div>
+</section>
+
+<!-- ============ PDF TO EXCEL ============ -->
+<section class="tool-panel" id="panel-pdf2excel" data-title="PDF to Excel" data-stamp="CONVERT">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>PDF to Excel</h2>
+    <p class="panel-desc">Extract text row by row into a spreadsheet, one sheet per page.</p>
+    <div class="dropzone" id="dz-pdf2excel">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-pdf2excel" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-pdf2excel" hidden></div>
+    <button class="btn-primary" id="run-pdf2excel" disabled>Convert to Excel</button>
+    <div class="status" id="status-pdf2excel"></div>
+    <div class="note">Works best on ruled/columnar statements; free-flowing paragraphs land as single-column rows.</div>
+  </div>
+</section>
+
+<!-- ============ ROTATE ============ -->
+<section class="tool-panel" id="panel-rotate" data-title="Rotate PDF" data-stamp="ORGANIZE">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Rotate PDF</h2>
+    <p class="panel-desc">Rotate every page of a PDF left, right, or upside-down.</p>
+    <div class="dropzone" id="dz-rotate">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-rotate" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-rotate" hidden></div>
+    <div class="rotate-options">
+      <button class="rotate-opt" data-deg="-90"><span class="rsym">&#8634;</span>Rotate left</button>
+      <button class="rotate-opt" data-deg="90"><span class="rsym">&#8635;</span>Rotate right</button>
+      <button class="rotate-opt" data-deg="180"><span class="rsym">&#8635;&#8634;</span>Rotate 180&deg;</button>
+    </div>
+    <div class="status" id="status-rotate"></div>
+  </div>
+</section>
+
+<!-- ============ PROTECT ============ -->
+<section class="tool-panel" id="panel-protect" data-title="Protect PDF" data-stamp="SECURE">
+  <div class="panel-inner">
+    <button class="back-btn">&larr; Back to index</button>
+    <h2>Protect PDF</h2>
+    <p class="panel-desc">Lock a PDF with a password, encrypted entirely on this device.</p>
+    <div class="dropzone" id="dz-protect">
+      <p><strong>Drop one PDF here</strong> or click to browse</p>
+      <input type="file" id="input-protect" accept="application/pdf" hidden>
+    </div>
+    <div class="file-chip" id="chip-protect" hidden></div>
+    <div class="fields">
+      <label>Password
+        <input type="password" id="protect-password" placeholder="Minimum 8 characters">
+      </label>
+    </div>
+    <ul class="pw-rules" id="pw-rules">
+      <li data-rule="len">Minimum 8 characters</li>
+      <li data-rule="alnum">Alphanumeric (letters &amp; numbers)</li>
+      <li data-rule="upper">At least one uppercase letter</li>
+      <li data-rule="special">At least one special character (@ # $ &amp; *)</li>
+    </ul>
+    <button class="btn-primary" id="run-protect" disabled>Protect PDF</button>
+    <div class="status" id="status-protect"></div>
+    <div class="note">Pages are re-rendered as high-resolution images before locking, so text won't be selectable in the protected copy &mdash; this keeps the encryption implementation small and dependable.</div>
+  </div>
+</section>
+
+</div><!-- /panels -->
+
+<footer class="foot">
+  <p>PDF Utilities &mdash; every tool runs locally in your browser. Nothing is uploaded anywhere.</p>
+</footer>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+<!-- App -->
+<script src="js/main.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/tools/merge.js"></script>
+<script src="js/tools/split.js"></script>
+<script src="js/tools/jpg2pdf.js"></script>
+<script src="js/tools/pdf2jpg.js"></script>
+<script src="js/tools/rotate.js"></script>
+<script src="js/tools/protect.js"></script>
+<script src="js/tools/word2pdf.js"></script>
+<script src="js/tools/pdf2word.js"></script>
+<script src="js/tools/ppt2pdf.js"></script>
+<script src="js/tools/pdf2ppt.js"></script>
+<script src="js/tools/excel2pdf.js"></script>
+<script src="js/tools/pdf2excel.js"></script>
+</body>
+</html>
